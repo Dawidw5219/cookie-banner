@@ -277,3 +277,16 @@ if (import.meta.env.DEV) {
 `scanCookies()` zwraca jednorazowy raport. `startCookieScan(callback)` odczytuje stan raz na sekundę, emituje zmiany i zwraca funkcję zatrzymującą. Raport obejmuje bieżące nazwy cookies, klucze localStorage/sessionStorage i originy zasobów z Resource Timing. Nie zawiera wartości, ścieżek, parametrów URL ani danych uwierzytelniających. Niczego nie wysyła do serwera. Pole `unavailable` wskazuje niedostępne źródła.
 
 To widok bieżącej strony, nie crawler i nie dowód braku trackingu. Nie obejmuje HttpOnly, obcych iframe’ów, serwerowego trackingu ani każdego żądania sieciowego. Originy zasobów mogą obejmować wcześniejsze żądania w tym samym dokumencie; bufor Resource Timing jest ograniczony. Skaner nie klasyfikuje automatycznie celu cookies ani nie potwierdza zgodności. Zmiany widoczne krócej niż interwał mogą nie zostać zauważone. Porównuj stan przed zgodą, po odmowie i po zgodzie w osobnych czystych sesjach przeglądarki.
+
+### Direct Google Analytics without a GTM container
+
+Set `googleAnalyticsConsent: true` in standalone mode for an existing Google tag.
+Register and disclose the `ga4` service before asking for consent. Both the analytics
+category and that service must be granted. Load the banner before Google scripts.
+The integration sends a denied default and updates only analytics storage. It never
+loads a second tag or grants ad storage. Keep your host's script blocking enabled.
+
+On WordPress, Site Kit with Consent Mode enabled activates this integration when no
+GTM container is configured. Complete the GA4 disclosure and select automatic language
+for multilingual sites. The plugin excludes consent and Site Kit scripts from LiteSpeed
+delay. Check the rendered language and translated privacy link after purging page caches.

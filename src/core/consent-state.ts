@@ -1,3 +1,4 @@
+import { denyAnalyticsByDefault, syncAnalytics } from "./google-analytics";
 import type { BannerConfig, ConsentState, ConsentCategory } from "../types";
 import { DEFAULT_CONSENT_STATE } from "../types";
 import { consentStateToGtmPayload } from "./consent-actions";
@@ -11,7 +12,13 @@ let consentInitSent = false;
 export function runConsentInit(config: BannerConfig): void {
 	if (config.preview) return;
 	if (config.mode !== "gtm") {
-		injectGrantedScripts(getConsentState(), config.scripts);
+		const state = getConsentState();
+		if (config.googleAnalyticsConsent && !consentInitSent) {
+			consentInitSent = true;
+			denyAnalyticsByDefault();
+			if (hasConsented()) syncAnalytics(state);
+		}
+		injectGrantedScripts(state, config.scripts);
 		return;
 	}
 	if (consentInitSent) return;

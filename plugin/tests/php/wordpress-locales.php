@@ -8,6 +8,7 @@ $cookie4Options = array();
 $cookie4Locale = 'en_US';
 
 function add_action(...$args): void {}
+function apply_filters($key, $value) { return $value; }
 function add_shortcode(...$args): void {}
 
 function get_option($key, $default = false)
@@ -23,7 +24,7 @@ function get_locale(): string
 }
 
 require_once __DIR__ . '/../../includes/settings.php';
-require_once __DIR__ . '/../../includes/frontend.php';
+require_once __DIR__ . '/../../includes/multilingual.php';
 
 $languageOptions = cookie4_get_fields()['cookie4_lang']['options'];
 foreach (array('nl', 'da', 'no', 'sv') as $language) {
@@ -34,12 +35,14 @@ foreach (array('nl', 'da', 'no', 'sv') as $language) {
 }
 
 $automaticLocales = array(
-    'nl_NL' => 'nl',
-    'da_DK' => 'da',
-    'nb_NO' => 'no',
-    'nn_NO' => 'no',
-    'no_NO' => 'no',
-    'sv_SE' => 'sv',
+    'pl_PL' => 'pl-pl',
+    'en_US' => 'en-us',
+    'nl_NL' => 'nl-nl',
+    'da_DK' => 'da-dk',
+    'nb_NO' => 'no-no',
+    'nn_NO' => 'no-no',
+    'no_NO' => 'no-no',
+    'sv_SE' => 'sv-se',
 );
 
 foreach ($automaticLocales as $locale => $expectedLanguage) {

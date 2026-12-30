@@ -1,3 +1,4 @@
+import { syncAnalytics } from "./google-analytics";
 import { hasRevocationPolicy } from "./revocation-policy";
 import type { BannerConfig, ConsentState, GTMConsentPayload } from "../types";
 import {
@@ -35,6 +36,13 @@ export function applyConsent(config: BannerConfig, state: ConsentState): void {
 		return;
 	}
 	cleanupRevokedConsent(config, previous, state);
+	if (config.mode === "standalone" && config.googleAnalyticsConsent) {
+		try {
+			syncAnalytics(getConsentState());
+		} catch {
+			// A third-party tag must not prevent withdrawal or reload.
+		}
+	}
 	// Subscribers tear down embeds before navigation, including strict-CSP changes.
 	window.dispatchEvent(new CustomEvent("cb:consent-update", { detail: state }));
 	if (revoked && config.mode === "gtm") {

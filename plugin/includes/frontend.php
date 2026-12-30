@@ -191,6 +191,11 @@ function cookie4_build_config(): array {
         ],
     ];
 
+    if (!$has_gtm && function_exists('cookie4_sitekit_consent_enabled') && cookie4_sitekit_consent_enabled()) {
+        $config['googleAnalyticsConsent'] = true;
+        $config['detectedServices'] = array_values(array_unique(array_merge($config['detectedServices'], ['ga4'])));
+    }
+
     if (!empty($privacy)) {
         $config['privacyPolicyUrl'] = $privacy;
     }
