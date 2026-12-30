@@ -98,3 +98,12 @@ HTML chroniony strict CSP nadal jest `private, no-store`.
 Nie wykonujemy automatycznego tłumaczenia danych administratora, celów, retencji,
 polityk ani treści strony. Ich poprawne wersje trzeba dostarczyć; brak konkretnego
 wpisu stosuje opisany fallback, zamiast wymyślać informacje prawne.
+
+### Equivalent translations on one origin
+
+After verifying the same controller, providers and purposes, set the WordPress option
+`cookie4_shared_consent_locales` to an array of equivalent language slugs, e.g.
+`wp option update cookie4_shared_consent_locales '["pl","en"]' --format=json`.
+Sharing is off by default. A revision of either notice or privacy page invalidates both.
+The original receipt keeps the language shown when the user made the choice.
+Remove the option to restore separate decisions. Purge any page caches after a change.
