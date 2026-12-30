@@ -109,6 +109,8 @@ export interface BannerConfig {
 	autoBlock?: boolean;
 	auditMode?: boolean;
 	mode: BannerMode;
+	/** Standalone direct GA4 tag. Require the ga4 service in granular configurations. */
+	googleAnalyticsConsent?: boolean;
 	variant?: BannerVariant;
 	gtmId?: string;
 	loadGtm?: boolean;

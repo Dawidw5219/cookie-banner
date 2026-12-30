@@ -5,7 +5,7 @@
  * Description: Lightweight GDPR cookie consent banner with Google Consent Mode v2 support.
  * Requires at least: 6.5
  * Requires PHP: 8.0
- * Version: 2.0.4
+ * Version: 2.0.5
  * Author: App4You.dev
  * Author URI: https://app4you.dev
  * License: GPL-2.0-or-later
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('COOKIE4_VERSION', '2.0.4');
+define('COOKIE4_VERSION', '2.0.5');
 define('COOKIE4_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('COOKIE4_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -25,6 +25,7 @@ require_once COOKIE4_PLUGIN_DIR . 'includes/settings.php';
 require_once COOKIE4_PLUGIN_DIR . 'includes/rest-settings.php';
 require_once COOKIE4_PLUGIN_DIR . 'includes/admin-page.php';
 require_once COOKIE4_PLUGIN_DIR . 'includes/multilingual.php';
+require_once COOKIE4_PLUGIN_DIR . 'includes/google-consent.php';
 require_once COOKIE4_PLUGIN_DIR . 'includes/frontend.php';
 require_once COOKIE4_PLUGIN_DIR . 'includes/content-blocker.php';
 require_once COOKIE4_PLUGIN_DIR . 'includes/scanner.php';
