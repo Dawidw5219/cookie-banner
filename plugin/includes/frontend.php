@@ -153,6 +153,31 @@ function cookie4_print_banner(): void {
 }
 
 function cookie4_build_config(): array {
+    $config = cookie4_locale_config(cookie4_resolve_lang());
+    $locales = get_option('cookie4_shared_consent_locales', []);
+    if (!is_array($locales) || count($locales) < 2 || count($locales) > 20 ||
+        !in_array($config['lang'], $locales, true)) { return $config; }
+
+    // Hash the full, ordered set. A revision in either language invalidates both grants.
+    $versions = [];
+    foreach ($locales as $lang) {
+        if (!is_string($lang) || !preg_match('/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/D', $lang)) { return $config; }
+        $translation = $lang === $config['lang'] ? $config : cookie4_locale_config($lang);
+        if ($translation['lang'] !== $lang || empty($translation['controller']['name']) ||
+            $translation['controller']['name'] !== ($config['controller']['name'] ?? null) ||
+            !cookie4_disclosure_ready($translation)) { return $config; }
+        $versions[$lang] = array_intersect_key($translation, array_flip([
+            'noticeVersion', 'detectedServices', 'mode', 'gtmId', 'googleAnalyticsConsent',
+        ]));
+    }
+    if (count($versions) < 2) { return $config; }
+    ksort($versions);
+    $config['sharedConsentLocales'] = array_keys($versions);
+    $config['noticeVersion'] = hash('sha256', 'translations-v1:' . wp_json_encode($versions));
+    return $config;
+}
+
+function cookie4_locale_config(string $locale): array {
     $primary    = get_option('cookie4_primary_color', '#2563eb');
     $background = get_option('cookie4_background_color', '#ffffff');
     $text       = get_option('cookie4_text_color', '#1a1a1a');
@@ -180,7 +205,7 @@ function cookie4_build_config(): array {
         'mode'    => $has_gtm ? 'gtm' : 'standalone',
         'variant' => $variant,
         'buttonStyle' => get_option('cookie4_button_style', 'equal'),
-        'lang'    => cookie4_resolve_lang(),
+        'lang'    => $locale,
         'detectedServices' => array_keys($observed),
         'services' => get_option('cookie4_services', []),
         'serviceDisclosures' => (object) get_option('cookie4_service_disclosures', []),

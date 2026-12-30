@@ -84,6 +84,8 @@ export interface BannerConfig {
 	controller?: { name: string; contactUrl?: string };
 	/** Required; bump whenever policy contents, purposes or recipients change. */
 	noticeVersion?: string;
+	/** Opt-in equivalent translations. noticeVersion must cover every translation and policy. */
+	sharedConsentLocales?: string[];
 	/** Reviewed, site-specific explanation of the requested optional processing. */
 	purposes?: string;
 

@@ -36,7 +36,7 @@ export function hasConsented(): boolean {
 		const record = JSON.parse(getItem(RECORD_KEY) || "null");
 		const valid =
 			record?.version === CONSENT_VERSION &&
-			record.noticeKey === consentNoticeKey() &&
+			matchesNotice(record.noticeKey) &&
 			typeof record.at === "number" &&
 			record.at <= Date.now() &&
 			Date.now() - record.at < MAX_AGE;
@@ -62,17 +62,31 @@ export function hasConsented(): boolean {
 const RECORD_KEY = "cb_consent_record";
 export const CONSENT_VERSION = 4;
 
+function matchesNotice(key: string): boolean {
+	if (key === consentNoticeKey()) return true;
+	const config = window.__cookieConsent;
+	const locales = config?.sharedConsentLocales;
+	if (!config?.noticeVersion || !config.lang || !locales?.includes(config.lang)) return false;
+	// Only the server can declare translations equivalent. Keep the original receipt intact.
+	const previous = JSON.parse(key);
+	return previous.lang !== config.lang && locales.includes(previous.lang) &&
+		previous.version === config.noticeVersion &&
+		JSON.stringify(previous.sharedConsentLocales) === JSON.stringify(locales) &&
+		previous.controller?.name === config.controller?.name;
+}
+
 export function consentNoticeKey(): string {
 	const config =
 		typeof window === "undefined" ? undefined : window.__cookieConsent;
 	return JSON.stringify({
 		version: config?.noticeVersion || "1",
+		sharedConsentLocales: config?.sharedConsentLocales,
 		controller: config?.controller,
 		purposes: config?.purposes,
 		privacyPolicyUrl: config?.privacyPolicyUrl,
 		cookiePolicyUrl: config?.cookiePolicyUrl,
 		lang: config?.lang,
-		customTexts: config?.customTexts,
+		customTexts: Array.isArray(config?.customTexts) && !config.customTexts.length ? {} : config?.customTexts,
 		services: config?.services,
 		serviceDisclosures: config?.serviceDisclosures,
 	});
