@@ -9,7 +9,7 @@ function rest_url($path) { return home_url().$path; }
 function wp_create_nonce($action) { return 'fixture'; }
 function add_query_arg($key,$value,$url) { return "$url?$key=$value"; }
 function cookie4_get_tracker_database() { return []; }
-function url_to_postid($url) { return $url === home_url().'privacy' ? 2 : 1; }
+function url_to_postid($url) { return $GLOBALS['lang'] === 'en' || $url === home_url().'privacy' ? 2 : 1; }
 function pll_get_post($id,$lang) { return $lang === 'en' ? 2 : 1; }
 function get_permalink($id) { return home_url().($id === 2 ? 'privacy' : 'prywatnosc'); }
 function get_post_field($key,$id) { return $GLOBALS['policy'][$id]; }

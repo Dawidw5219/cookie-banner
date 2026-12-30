@@ -287,6 +287,10 @@ function cookie4_locale_config(string $locale): array {
     $policy_revisions = [];
     foreach (['privacyPolicyUrl', 'cookiePolicyUrl'] as $key) {
         $post_id = !empty($config[$key]) ? url_to_postid($config[$key]) : 0;
+        // Polylang may resolve a URL to the current request's language.
+        if ($post_id && function_exists('pll_get_post')) {
+            $post_id = pll_get_post($post_id, cookie4_provider_language($config['lang'])) ?: $post_id;
+        }
         if ($post_id) { $policy_revisions[$key] = hash('sha256', (string) get_post_field('post_content', $post_id)); }
     }
     static $runtime_hash;
