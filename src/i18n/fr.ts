@@ -23,6 +23,7 @@ export const fr: TranslationSchema = {
 		videoDescription: "La lecture établit une connexion à YouTube et transmet votre adresse IP et les données du navigateur.",
 		description: "L’affichage transmet votre adresse IP et les données du navigateur au fournisseur.",
 		allowPlay: "Accepter et lire",
+		openCalendar: "Ouvrir dans Google Agenda",
 		allowShow: "Accepter et afficher",
 		privacyDetails: "Informations de confidentialité",
 		providerPrivacy: "Confidentialité du fournisseur",

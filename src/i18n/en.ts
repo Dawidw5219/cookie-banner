@@ -21,6 +21,7 @@ export const en = {
 		videoDescription: "Playing connects to YouTube and shares your IP address and browser data.",
 		description: "Showing this content shares your IP address and browser data with the provider.",
 		allowPlay: "Allow and play",
+		openCalendar: "Open in Google Calendar",
 		allowShow: "Allow and show",
 		privacyDetails: "Privacy details",
 		providerPrivacy: "Provider privacy",

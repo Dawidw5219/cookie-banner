@@ -23,6 +23,7 @@ export const de: TranslationSchema = {
 		videoDescription: "Die Wiedergabe verbindet Sie mit YouTube und übermittelt Ihre IP-Adresse und Browserdaten.",
 		description: "Beim Anzeigen werden Ihre IP-Adresse und Browserdaten an den Anbieter übermittelt.",
 		allowPlay: "Zustimmen und abspielen",
+		openCalendar: "In Google Kalender öffnen",
 		allowShow: "Zustimmen und anzeigen",
 		privacyDetails: "Datenschutzhinweise",
 		providerPrivacy: "Datenschutz des Anbieters",

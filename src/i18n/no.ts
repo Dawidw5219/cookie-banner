@@ -23,6 +23,7 @@ export const no: TranslationSchema = {
 		videoDescription: "Avspilling kobler til YouTube og deler IP-adressen din og nettleserdata.",
 		description: "Visning deler IP-adressen din og nettleserdata med leverandøren.",
 		allowPlay: "Tillat og spill av",
+		openCalendar: "Åpne i Google Kalender",
 		allowShow: "Tillat og vis",
 		privacyDetails: "Personverninformasjon",
 		providerPrivacy: "Leverandørens personvern",
