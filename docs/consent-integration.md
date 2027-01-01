@@ -290,3 +290,7 @@ On WordPress, Site Kit with Consent Mode enabled activates this integration when
 GTM container is configured. Complete the GA4 disclosure and select automatic language
 for multilingual sites. The plugin excludes consent and Site Kit scripts from LiteSpeed
 delay. Check the rendered language and translated privacy link after purging page caches.
+
+### Google Calendar appointments
+
+For blocked Google Calendar appointment frames, the placeholder offers a direct link to the schedule. It does not activate the frame or change consent. Supported links use the HTTPS calendar.google.com/calendar/appointments/schedules/ path with a schedule ID and optional gv=true and hl parameters. A matching link already in the frame container takes precedence. To enable the embedded view, register the appointment URL prefix as a service with its own name, purpose, privacy URL and retention criteria. Review the disclosure for your site and each locale before enabling it.

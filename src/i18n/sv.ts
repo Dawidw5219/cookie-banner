@@ -23,6 +23,7 @@ export const sv: TranslationSchema = {
 		videoDescription: "Uppspelning ansluter till YouTube och delar din IP-adress och webbläsardata.",
 		description: "Visning delar din IP-adress och webbläsardata med leverantören.",
 		allowPlay: "Tillåt och spela",
+		openCalendar: "Öppna i Google Kalender",
 		allowShow: "Tillåt och visa",
 		privacyDetails: "Integritetsinformation",
 		providerPrivacy: "Leverantörens integritetspolicy",

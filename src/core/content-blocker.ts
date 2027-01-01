@@ -169,6 +169,7 @@ export function startContentBlocker(config: BannerConfig): () => void {
 				service, id, config.lang,
 				() => setServiceConsent(id, true),
 				element.parentElement,
+				element instanceof HTMLIFrameElement ? element.dataset.cbSrc : undefined,
 			);
 			placeholders.set(element, box);
 			element.after(box);

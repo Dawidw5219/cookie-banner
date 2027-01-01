@@ -14,6 +14,7 @@ export function createContentPlaceholder(
 	lang: string,
 	allow: () => void,
 	container?: HTMLElement | null,
+	frameUrl?: string,
 ): HTMLElement {
 	const config = window.__cookieConsent;
 	const disclosed =
@@ -138,8 +139,20 @@ export function createContentPlaceholder(
 		details.append(link);
 	}
 	content.append(button, details);
+	// A user may navigate to a booking page without activating the embed.
+	if (frameUrl && /^https:\/\/calendar\.google\.com\/calendar\/appointments\/schedules\/[A-Za-z0-9_-]+(?:\?(?:gv=true|hl=[a-zA-Z_-]+)(?:&(?:gv=true|hl=[a-zA-Z_-]+))*)?$/.test(frameUrl)
+		&& !Array.from(container?.querySelectorAll("a[href]") ?? []).some(a => a.getAttribute("href") === frameUrl)) {
+		const link = document.createElement("a");
+		link.dataset.cbAppointment = "";
+		link.href = frameUrl;
+		link.target = "_blank";
+		link.rel = "noopener noreferrer";
+		link.textContent = copy.content.openCalendar;
+		link.style.cssText = "color:inherit;text-decoration:underline;padding:8px;display:inline-block";
+		content.append(link);
+	}
 	// Keep keyboard focus visible even if the host resets button/link outlines.
-	for (const control of [button, summary, ...details.querySelectorAll("a")]) {
+	for (const control of [button, summary, ...content.querySelectorAll("a")]) {
 		control.addEventListener("focus", () => {
 			control.style.outline = `2px solid ${getComputedStyle(box).color}`;
 			control.style.outlineOffset = "3px";

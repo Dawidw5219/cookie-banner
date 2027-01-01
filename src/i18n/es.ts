@@ -23,6 +23,7 @@ export const es: TranslationSchema = {
 		videoDescription: "La reproducción conecta con YouTube y comparte tu dirección IP y los datos del navegador.",
 		description: "Mostrar este contenido comparte tu dirección IP y los datos del navegador con el proveedor.",
 		allowPlay: "Aceptar y reproducir",
+		openCalendar: "Abrir en Google Calendar",
 		allowShow: "Aceptar y mostrar",
 		privacyDetails: "Información de privacidad",
 		providerPrivacy: "Privacidad del proveedor",

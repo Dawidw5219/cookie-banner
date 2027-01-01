@@ -23,6 +23,7 @@ export const nl: TranslationSchema = {
 		videoDescription: "Afspelen maakt verbinding met YouTube en deelt je IP-adres en browsergegevens.",
 		description: "Weergave deelt je IP-adres en browsergegevens met de aanbieder.",
 		allowPlay: "Toestaan en afspelen",
+		openCalendar: "Openen in Google Agenda",
 		allowShow: "Toestaan en tonen",
 		privacyDetails: "Privacygegevens",
 		providerPrivacy: "Privacy van de aanbieder",
